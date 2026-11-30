@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop · Priism Skins</title>
+  <meta name="description" content="Community wallpapers for TradingView charts. Browse them, or sign in to share your own.">
+  <link rel="icon" href="img/icon-32.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap" style="padding:40px 20px 60px">
+    <h1 style="margin:0 0 6px">Workshop</h1>
+    <p style="color:var(--muted);margin:0 0 22px">Wallpapers shared by the community. Browse them here, or in the extension open <b>Priism Skins › Workshop</b> and tap <b>Use</b> — no account needed. To <b>share your own</b> wallpaper or look, sign in below. Shares are checked before everyone can see them, and you can always see yours, with their status, under <b>Your shares</b>.</p>
+
+    <!-- Share panel -->
+    <section id="submit" class="submit-box">
+      <div class="submit-head">
+        <b>Share a wallpaper</b>
+        <span id="whoami" class="who"></span>
+      </div>
+
+      <!-- signed out: auth -->
+      <div id="auth">
+        <p class="hint">Sign in to upload. Your email is only used for your account and takedown notices.</p>
+        <button id="google" class="btn google-btn" type="button">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.2 6.6 3.6 9 3.6z"/></svg>
+          Continue with Google
+        </button>
+        <div class="or">or</div>
+        <input id="email" class="field" type="email" placeholder="Email" autocomplete="email">
+        <input id="pass" class="field" type="password" placeholder="Password (8+ characters)" autocomplete="current-password">
+        <div class="row2"><button id="signin" class="btn primary" type="button">Sign in</button><button id="signup" class="btn" type="button">Create account</button></div>
+        <button id="forgot" class="linkbtn" type="button">Forgot password?</button>
+        <p class="hint" id="authMsg"></p>
+      </div>
+
+      <!-- a look sent from the extension ("Share my current look") -->
+      <div id="lookShare" class="lookshare" hidden>
+        <b>Publish this look to the Workshop</b>
+        <p class="hint" id="lookSum"></p>
+        <input id="lookTitle" class="field" maxlength="40" placeholder="Name your look">
+        <label id="lookUpd" class="hint" style="display:block;margin:6px 0" hidden><input type="checkbox" id="lookUpdChk" checked> Update my look <b id="lookUpdName"></b> (instead of sharing a second copy)</label>
+        <div id="lookWall" class="lookwall" hidden>
+          <p class="hint" id="lookWallSay"></p>
+          <label class="btn" style="display:inline-block;cursor:pointer"><input id="lookWallFile" type="file" hidden accept="image/png,image/jpeg,image/webp,image/gif,image/avif,video/mp4,video/webm"><span id="lookWallPick">Choose the file</span></label>
+          <label class="hint" style="display:block;margin-top:6px"><input type="checkbox" id="lookWallRights"> I made it, or I have the right to share it</label>
+        </div>
+        <div class="row2"><button id="lookGo" class="btn primary" type="button">Publish look</button><button id="lookCancel" class="btn" type="button">Cancel</button></div>
+        <p class="hint" id="lookMsg"></p>
+      </div>
+
+      <!-- signed in: upload -->
+      <div id="uploader" hidden>
+        <label id="drop" class="drop">
+          <input id="file" type="file" hidden accept="image/png,image/jpeg,image/webp,image/gif,image/avif,video/mp4,video/webm">
+          <b id="dropTitle">Choose an image or video</b>
+          <small id="dropSmall">PNG, JPG, WebP, GIF, AVIF, MP4 or WebM · pictures up to 20 MB, videos up to 30 MB</small>
+        </label>
+        <div id="preview" class="preview" hidden></div>
+        <input id="title" class="field" maxlength="60" placeholder="Title">
+        <label class="rights"><input id="rights" type="checkbox"> I made this, or I have the rights to share it, and it breaks none of the <a href="terms.html">rules</a>.</label>
+        <button id="share" class="btn primary" type="button" disabled>Share to the Workshop</button>
+        <p class="hint" id="shareMsg"></p>
+        <p class="hint" id="ownerNote"></p>
+      </div>
+    </section>
+
+    <section id="account" hidden>
+      <h2 style="font-size:22px;margin:34px 0 6px">Beta access</h2>
+      <p class="hint">Got a beta code? Add it to your account here, then link your copy of Priism: press <b>Get a link code</b> and type it in the Priism panel within 10 minutes. The beta works on one device at a time; you can move it to another device once every 7 days.</p>
+      <div class="inv-new"><input id="betaCode" class="field" maxlength="40" placeholder="Beta code" autocomplete="off" spellcheck="false"><button id="betaClaim" class="btn" type="button">Add to my account</button></div>
+      <p class="hint" id="betaMsg"></p>
+      <div id="betaStatus" class="mine-list"></div>
+      <div id="betaLinkRow" hidden><div class="inv-new"><button id="betaLink" class="btn primary" type="button">Get a link code</button><b id="betaLinkCode" class="inv-code" style="font-size:22px;letter-spacing:2px"></b></div></div>
+      <p class="hint" id="betaLinkMsg"></p>
+    </section>
+
+    <section id="myShares" hidden>
+      <h2 style="font-size:22px;margin:34px 0 6px">Your shares</h2>
+      <p class="hint" id="mySharesHint">Everything you've shared, and whether it's live yet. Delete anything any time.</p>
+      <div id="mineList" class="mine-list"></div>
+    </section>
+
+    <section id="invites" hidden>
+      <h2 style="font-size:22px;margin:34px 0 6px">Invites <span class="adm">ADMIN</span></h2>
+      <p class="hint">Priism is invite only. Make a code, send it to someone, and they enter it in the Priism panel. Each code works on the number of devices you choose. Turn a code off and those devices lock again within a day.</p>
+      <div class="inv-new" id="betaSpotsRow"><b id="betaSpots">Beta spots</b><label class="inv-dev">Limit <input id="betaMax" class="field" type="number" min="0" max="1000" value="15"></label><button id="betaMaxSave" class="btn" type="button">Save</button><small class="hint" id="betaSpotsMsg"></small></div>
+      <div class="inv-kind seg" id="invKind">
+        <button type="button" data-k="one" class="on">For one person</button>
+        <button type="button" data-k="many">Several codes</button>
+        <button type="button" data-k="group">One code for a group</button>
+      </div>
+      <div class="inv-new">
+        <input id="invNote" class="field" maxlength="80" placeholder="Who is it for? (only you see this)">
+        <label class="inv-dev" id="invCountL" hidden>Codes <input id="invCount" class="field" type="number" min="2" max="100" value="10"></label>
+        <label class="inv-dev">Devices <input id="invMax" class="field" type="number" min="1" max="10000" value="1"></label>
+        <label class="inv-dev"><input id="invBeta" type="checkbox" checked> Beta: needs an account</label>
+        <label class="inv-dev">Ends after <input id="invDays" class="field" type="number" min="0" max="365" value="21"> days</label>
+        <button id="invMake" class="btn primary" type="button">Make a code</button>
+      </div>
+      <p class="hint" id="invKindHint">One code for one person, on up to this many of their devices.</p>
+      <p class="hint">Beta codes are added to one person's account on this page (Beta access), and work on their linked device until the end date. 0 days = no end. Codes without "needs an account" work on any device that types them, like before.</p>
+      <p class="hint" id="invMsg"></p>
+      <div id="invBatch" class="inv-batch" hidden><textarea id="invBatchText" class="field" rows="6" readonly></textarea><button id="invBatchCopy" class="btn" type="button">Copy all</button></div>
+      <p class="hint"><button id="labelOld" class="btn" type="button">Label older wallpapers</button> Measures quality (4K, 1080p…) and OLED for wallpapers shared before labels existed.</p>
+      <div id="invList" class="mine-list"></div>
+    </section>
+
+    <section id="usage" hidden>
+      <h2 style="font-size:22px;margin:34px 0 6px">Usage <span class="adm">ADMIN</span></h2>
+      <p class="hint">How close the Workshop is to the Supabase Free plan's limits (storage and database are exact; bandwidth is an estimate from downloads: check Supabase › Usage for the real figure). Uploads stop by themselves at the storage cap below, so the plan's limit is never reached.</p>
+      <div id="usageBars" class="usage-bars"></div>
+      <p class="hint" id="usageMsg"></p>
+      <details class="usage-more"><summary>Limits</summary>
+        <div class="usage-lim">
+          <label>Wallpapers per person <input id="limUploads" class="field" type="number" min="0" max="1000"></label>
+          <label>MB per person <input id="limUserMb" class="field" type="number" min="0" max="51200"></label>
+          <label>Picture MB <input id="limImgMb" class="field" type="number" min="1" max="50"></label>
+          <label>Video MB <input id="limVidMb" class="field" type="number" min="1" max="50"></label>
+          <label>Picture size (px, longest side) <input id="limPx" class="field" type="number" min="640" max="16384"></label>
+          <label>Workshop storage cap (MB) <input id="limTotalMb" class="field" type="number" min="0" max="1048576"></label>
+        </div>
+        <button id="limSave" class="btn primary" type="button">Save limits</button> <span class="hint" id="limMsg"></span>
+      </details>
+      <div id="usageTop" class="mine-list"></div>
+      <p class="hint" id="usageOrph"></p>
+    </section>
+
+    <section id="bugs" hidden>
+      <h2 style="font-size:22px;margin:34px 0 6px">Bug reports <span class="adm">ADMIN</span></h2>
+      <p class="hint">Sent from the Priism panel (Settings › Report a bug). Only you can see these.</p>
+      <div class="inv-kind seg" id="bugFilter"><button type="button" data-f="open" class="on">Open</button><button type="button" data-f="done">Done</button><button type="button" data-f="all">All</button></div>
+      <div id="bugList" class="mine-list"></div>
+    </section>
+
+    <section id="review" hidden>
+      <h2 style="font-size:22px;margin:34px 0 12px">Review <span class="adm">ADMIN</span></h2>
+      <p class="hint">Shares waiting for you. Approve to make them public, or reject with a reason the sharer sees.</p>
+      <div id="reviewList"></div>
+    </section>
+
+    <h2 style="font-size:22px;margin:34px 0 12px">Community looks</h2>
+    <p style="color:var(--muted);margin:-4px 0 12px">Whole setups other traders built: wallpaper, candles, glow, chart styling. In the extension: <b>Workshop › Community looks</b>, one tap to put one on.</p>
+    <div class="ws-grid" id="lookGrid"></div>
+    <p class="empty" id="lookEmpty" hidden>No community looks yet. Share yours from the extension: <b>Workshop › Share my current look</b>.</p>
+
+    <h2 style="font-size:22px;margin:34px 0 12px">Wallpapers</h2>
+    <div class="ws-bar"><button class="chip on" data-sort="popular">Popular</button><button class="chip" data-sort="new">New</button><button class="chip" id="oledOnly" title="Mostly true black, no bright part that stays still">OLED</button></div>
+    <div class="ws-grid" id="grid"></div>
+    <p class="empty" id="empty" hidden></p>
+    <p style="text-align:center"><button class="chip" id="more" hidden>Load more</button></p>
+    <p style="color:var(--muted);font-size:13px;margin-top:30px">Each wallpaper belongs to its uploader or the original rights holder. We review uploads before they appear and remove anything that breaks the <a href="terms.html">rules</a>. If something here is yours and was posted without permission, email <span data-contact></span>.</p>
+  </main>
+
+  <script src="site-config.js"></script><script src="common.js"></script><script src="supabase.js"></script><script src="lib/skins.js"></script><script src="media-prep.js"></script>
+  <script>
+  (function () {
+    const S = window.SITE, $ = (id) => document.getElementById(id);
+    const grid = $("grid"), empty = $("empty"), more = $("more");
+    if (!S.supabaseUrl || !S.supabaseAnonKey) { empty.hidden = false; empty.textContent = "The Workshop opens soon."; $("submit").style.display = "none"; return; }
+    const sb = supabase.createClient(S.supabaseUrl, S.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" } });
+    const BUCKET = "workshop", LIMIT = 50 * 1024 * 1024;   // (the storage bucket's own cap; the real limits are LIM below)
+    // the Workshop's limits (app_limits: the owner sets them); defaults until they're loaded, or on a server set up
+    // before they existed
+    let LIM = { max_uploads_per_user: 15, max_bytes_per_user: 60 * 1048576, max_image_bytes: 20 * 1048576, max_video_bytes: 30 * 1048576, max_image_px: 3840 };
+    const MBf = (b) => window.PriismMediaPrep ? PriismMediaPrep.mb(+b) : Math.round(+b / 1048576) + " MB";
+    sb.from("app_limits").select("*").eq("id", 1).maybeSingle().then((r) => { if (r && r.data) LIM = { ...LIM, ...r.data };
+      const d = document.getElementById("dropSmall"); if (d) d.textContent = `PNG, JPG, WebP, GIF, AVIF, MP4 or WebM · pictures up to ${MBf(LIM.max_image_bytes)}, videos up to ${MBf(LIM.max_video_bytes)} · up to ${LIM.max_uploads_per_user} wallpapers`; }, () => {});
+    // a refusal from the server's limits ("quota: ...") in plain words
+    const quotaMsg = (e) => { const m = String((e && e.message) || e || ""); const q = m.match(/quota:\s*(.+)$/i); return q ? q[1].charAt(0).toUpperCase() + q[1].slice(1) + "." : /row-level security|violates/i.test(m) ? "You've reached your upload limit (delete one of your wallpapers to share another)." : m; };
+    const url = (p) => (p ? sb.storage.from(BUCKET).getPublicUrl(p).data.publicUrl : "");
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const say = (el, t) => ($(el).textContent = t);
+
+    // ---------- browse (public, no login) ----------
+    let sort = "popular", page = 0, oledOnly = false;
+    async function load(reset) {
+      if (reset) { page = 0; grid.innerHTML = ""; }
+      const query = (cols) => { let q = sb.from("wallpapers").select(cols).eq("status", "approved");
+        if (oledOnly) q = q.eq("oled", true);
+        q = sort === "new" ? q.order("created_at", { ascending: false }) : q.order("likes", { ascending: false }).order("uses", { ascending: false });
+        return q.range(page * 24, page * 24 + 23); };
+      let { data, error } = await query("id,title,kind,file_path,thumb_path,likes,uses,created_at,width,height,oled,credit");
+      if (error && /column|width|oled/i.test(error.message || "")) {   // labels not set up on the server yet: no OLED filter either
+        oledOnly = false; $("oledOnly").hidden = true; $("oledOnly").classList.remove("on");
+        ({ data, error } = await query("id,title,kind,file_path,thumb_path,likes,uses,created_at")); }
+      if (error) { empty.hidden = false; empty.textContent = "Couldn't load the Workshop right now."; return; }
+      for (const w of data) {
+        const file = url(w.file_path), thumb = url(w.thumb_path) || file;
+        const el = document.createElement("div"); el.className = "ws-card";
+        const ql = window.PriismWallInfo && w.width && w.height ? PriismWallInfo.qualityOf(w.width, w.height) : "";
+        // labels: one tidy row of small pills over the picture (quality, OLED, video); nothing for a plain image
+        const pills = [ql && `<span class="pill" title="${w.width}\u00D7${w.height}">${ql}</span>`, w.oled && '<span class="pill oled" title="Mostly true black and no bright part that stays still: easy on OLED screens">OLED</span>',
+          w.kind === "video" && '<span class="pill">\u25B6 Live</span>'].filter(Boolean).join("");
+        const meta = `${w.likes} like${w.likes === 1 ? "" : "s"} \u00B7 ${w.uses} use${w.uses === 1 ? "" : "s"}`;
+        el.innerHTML = `<div class="media"><img loading="lazy" alt="" src="${esc(thumb)}">${pills ? `<div class="pills">${pills}</div>` : ""}</div>
+          <div class="info"><div class="top"><b title="${esc(w.title)}">${esc(w.title)}</b><a class="ws-dl" href="${esc(file)}" download title="Download" aria-label="Download"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div><small class="meta">${meta}</small>
+          ${w.credit ? `<small class="credit" title="${esc(w.credit)}">${esc(w.credit)}</small>` : ""}</div>`;
+        el.querySelector(".media").onclick = () => {
+          const lb = document.createElement("div"); lb.className = "lightbox";
+          lb.innerHTML = w.kind === "video" ? `<video src="${esc(file)}" autoplay loop muted playsinline></video>` : `<img src="${esc(file)}" alt="">`;
+          lb.onclick = () => lb.remove(); document.body.appendChild(lb);
+        };
+        grid.appendChild(el);
+      }
+      empty.hidden = grid.children.length > 0; empty.textContent = "No wallpapers yet. Be the first to share one!";
+      more.hidden = data.length < 24;
+    }
+    document.querySelectorAll("[data-sort]").forEach((b) => (b.onclick = () => { document.querySelectorAll("[data-sort]").forEach((x) => x.classList.toggle("on", x === b)); sort = b.dataset.sort; load(true); }));
+    more.onclick = () => { page++; load(false); };
+    $("oledOnly").onclick = () => { oledOnly = !oledOnly; $("oledOnly").classList.toggle("on", oledOnly); load(true); };
+    load(true);
+
+    // ---------- community looks: browse ----------
+    async function loadLooks() {
+      const { data, error } = await sb.from("looks").select("id,title,author,skin,data,uses").eq("status", "approved").order("uses", { ascending: false }).range(0, 23);
+      const g = $("lookGrid"); g.innerHTML = "";
+      if (error || !data || !data.length) { $("lookEmpty").hidden = false; return; }
+      $("lookEmpty").hidden = true;
+      for (const l of data) {
+        const d = l.data || {}, up = /^#[0-9a-f]{6}$/i.test(d.candleUp || "") ? d.candleUp : "#26a69a", dn = /^#[0-9a-f]{6}$/i.test(d.candleDown || "") ? d.candleDown : "#ef5350";
+        const el = document.createElement("div"); el.className = "ws-card";
+        el.innerHTML = `<div class="media lookmedia"><span class="c" style="background:${up}"></span><span class="c" style="background:${dn}"></span><span class="c" style="background:${up}"></span><span class="tag">${l.uses} ON</span></div>
+          <div class="info"><b>${esc(l.title)}</b><small>by ${esc(l.author || "trader")} · ${esc(l.skin)}</small></div>`;
+        g.appendChild(el);
+      }
+    }
+    loadLooks();
+
+    // ---------- community looks: share (a code sent from the extension) ----------
+    let pendingLook = null, lookFile = null, ownLook = null;
+    // one of YOUR shared looks with this name? then Publish updates it (same card, same uses) instead of adding a copy
+    async function checkOwnLook() {
+      ownLook = null; $("lookUpd").hidden = true;
+      if (!pendingLook || !user) return;
+      const t = $("lookTitle").value.trim().toLowerCase(); if (!t) return;
+      const { data } = await sb.from("looks").select("id,title,data,status").eq("owner", user.id).range(0, 199);
+      ownLook = (data || []).find((l) => l.title.toLowerCase() === t) || null;
+      if (ownLook) { $("lookUpdName").textContent = "\u201c" + ownLook.title + "\u201d"; $("lookUpd").hidden = false; $("lookUpdChk").checked = true; }
+      $("lookGo").textContent = ownLook && $("lookUpdChk").checked ? "Update look" : "Publish look";
+    }
+    $("lookUpdChk").onchange = () => { $("lookGo").textContent = ownLook && $("lookUpdChk").checked ? "Update look" : "Publish look"; };
+    $("lookTitle").addEventListener("input", () => { clearTimeout(checkOwnLook.t); checkOwnLook.t = setTimeout(checkOwnLook, 300); });
+    $("lookWallFile").onchange = (e) => { const f = e.target.files[0]; if (!f) return;
+      if (!/^(image\/(png|jpeg|webp|gif|avif)|video\/(mp4|webm))$/.test(f.type)) { lookFile = null; return say("lookMsg", "Allowed: PNG, JPG, WebP, GIF, AVIF, MP4, WebM."); }
+      lookFile = null; say("lookMsg", "Getting it ready…");
+      PriismMediaPrep.prepare(f, f.type.startsWith("video") ? "video" : "image", LIM).then((r) => { lookFile = r.file; $("lookWallPick").textContent = f.name; say("lookMsg", r.note || ""); },
+        (err) => { lookFile = null; say("lookMsg", err.message); }); };
+    function readLook() {
+      // the look comes in the address (#look=...); it's also kept here, so signing in (which reloads the page
+      // without it) doesn't lose it. Cleared once it's published, or after a day.
+      const KEY = "priismPendingLook", m = location.hash.match(/look=([^&]+)/);
+      let code = "";
+      if (m) { code = decodeURIComponent(m[1]); try { localStorage.setItem(KEY, JSON.stringify({ code, at: Date.now() })); } catch {} }
+      else { try { const st = JSON.parse(localStorage.getItem(KEY) || "null"); if (st && Date.now() - st.at < 86400e3) code = st.code; else localStorage.removeItem(KEY); } catch {} }
+      if (!code) return;
+      try {
+        if (!code.startsWith("PRIISM1-")) return;
+        let b = code.slice(8).replace(/-/g, "+").replace(/_/g, "/"); while (b.length % 4) b += "=";
+        const bin = atob(b), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const p = JSON.parse(new TextDecoder().decode(bytes));
+        if (!p || p.v !== 1 || !/^[a-z0-9_-]{1,40}$/.test(p.s || "") || typeof p.l !== "object") return;
+        pendingLook = { title: String(p.n || "").slice(0, 40), skin: p.s, data: p.l, own: p.m && typeof p.m === "object" ? { name: String(p.m.n || "your wallpaper").slice(0, 80), kind: p.m.t === "video" ? "video" : "image" } : null };
+        lookFile = null; $("lookWallFile").value = ""; $("lookWallPick").textContent = "Choose the file"; $("lookWallRights").checked = false;
+        $("lookWall").hidden = !pendingLook.own;
+        if (pendingLook.own) say("lookWallSay", `This look uses your own ${pendingLook.own.kind} \u201c${pendingLook.own.name}\u201d. Files never leave your computer by themselves, so add it here and everyone who taps the look gets it too. Skip it and the look is shared with Polar Lights instead.`);
+        $("lookShare").hidden = false; $("lookTitle").value = pendingLook.title;
+        const d = p.l, parts = [pendingLook.own ? `wallpaper: ${pendingLook.own.name}` : `wallpaper: ${p.s}`, d.candleLook ? `candles: ${d.candleLook}` : "", d.gridOn || d.chOn || d.plOn ? "chart styling" : "", d.panelMode && d.panelMode !== "off" ? "panel colours" : ""].filter(Boolean);
+        say("lookSum", parts.join(" · ") + ".");
+        $("lookCancel").onclick = () => { pendingLook = null; try { localStorage.removeItem("priismPendingLook"); } catch {} $("lookShare").hidden = true; history.replaceState(null, "", location.pathname); };
+        $("lookMsg").textContent = ""; $("lookGo").disabled = false; setTimeout(checkOwnLook, 0);   // (after the page script has set up the account)
+        document.getElementById("submit").scrollIntoView();
+      } catch {}
+    }
+    readLook();
+    window.addEventListener("hashchange", readLook);     // another look sent to a Workshop tab that's already open
+    $("lookGo").onclick = async () => {
+      if (!pendingLook) return;
+      if (!user) { say("lookMsg", "Sign in first: your look is kept while you do. Then tap Publish look again."); const a = document.getElementById("auth"); if (a) a.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      const title = $("lookTitle").value.trim(); if (!title) return say("lookMsg", "Give your look a name.");
+      if (lookFile && !$("lookWallRights").checked) return say("lookMsg", "Tick that you have the right to share the wallpaper (or remove it).");
+      $("lookGo").disabled = true; say("lookMsg", lookFile ? "Uploading the wallpaper…" : "Sharing…");
+      let data = { ...pendingLook.data }, wallNote = "";
+      if (lookFile) {
+        try { const kind = lookFile.type.startsWith("video") ? "video" : "image", thumb = await PriismMediaPrep.thumb(lookFile, kind).catch(() => null);
+          const w = await uploadWallpaper(lookFile, kind, title, thumb); data.wallId = w.id; wallNote = w.status === "approved" ? "" : " Its wallpaper is in review too.";
+          say("lookMsg", "Sharing…"); }
+        catch (e) { $("lookGo").disabled = false; return say("lookMsg", "Couldn't upload the wallpaper: " + String((e && e.message) || e)); }
+      }
+      let ins;
+      if (ownLook && $("lookUpdChk").checked) {
+        if (!lookFile && pendingLook.own && ownLook.data && ownLook.data.wallId) data.wallId = ownLook.data.wallId;   // keep its wallpaper
+        const r = await sb.rpc("update_my_look", { look: ownLook.id, new_title: title, new_skin: pendingLook.skin, new_data: data });
+        if (r.error && /update_my_look|function|schema cache/i.test(r.error.message)) { $("lookGo").disabled = false;
+          return say("lookMsg", "Updating looks isn't set up on the server yet: the site owner needs to re-run supabase/schema.sql. Untick \u201cUpdate my look\u201d to share a new copy instead."); }
+        ins = r.error ? { error: r.error } : { data: { status: r.data } };
+      } else ins = await sb.from("looks").insert({ title, skin: pendingLook.skin, data }).select("status").single();
+      if (ins.error) { $("lookGo").disabled = false; return say("lookMsg", /looks|schema cache|relation/i.test(ins.error.message)
+        ? "Looks aren't set up on the server yet (the site owner needs to re-run supabase/schema.sql). Your look is kept: try again later." : "Couldn't publish: " + ins.error.message); }
+      const upd = ownLook && $("lookUpdChk").checked;
+      say("lookMsg", (ins.data.status === "approved" ? (upd ? "Updated! The new version is live in the Workshop now." : "Published! It's live in the Workshop now.")
+        : (upd ? "Updated! The new version is in review: everyone sees it once it's approved." : "Published! It's in review: you'll see it under Your shares, and everyone sees it once it's approved.")) + wallNote);
+      ownLook = null; $("lookUpd").hidden = true; $("lookGo").textContent = "Publish look";
+      if (lookFile) { sort = "new"; load(true); } lookFile = null;
+      pendingLook = null; try { localStorage.removeItem("priismPendingLook"); } catch {} history.replaceState(null, "", location.pathname); loadLooks(); renderMine();
+    };
+
+
+    // ---------- usage (admins): storage, database and estimated bandwidth against the Free plan; limits; clean-up ----------
+    async function renderUsage() {
+      const box = $("usage"); if (!profile || !profile.is_admin) { box.hidden = true; return; }
+      box.hidden = false;
+      const r = await sb.rpc("workshop_usage");
+      if (r.error) { $("usageBars").innerHTML = /workshop_usage|schema cache|function/i.test(r.error.message) ? "<p class='hint'>Usage isn't set up on the server yet: re-run supabase/schema.sql in Supabase (SQL Editor).</p>" : "<p class='hint'>Couldn't load usage: " + esc(r.error.message) + "</p>"; return; }
+      if (!r.data) { $("usageBars").innerHTML = "<p class='hint'>Usage isn't set up on the server yet: re-run supabase/schema.sql in Supabase (SQL Editor).</p>"; return; }
+      const u = r.data, L = u.limits || {};
+      const bar = (name, used, of, note) => { const p = of > 0 ? Math.min(100, (used / of) * 100) : 0, lvl = p >= 90 ? "bad" : p >= 70 ? "warn" : "ok";
+        return `<div class="ubar ${lvl}"><div class="ubar-t"><b>${esc(name)}</b><span>${MBf(used)} of ${MBf(of)} (${Math.round(p)}%)</span></div><i style="width:${p.toFixed(1)}%"></i>${note ? `<small>${esc(note)}</small>` : ""}</div>`; };
+      $("usageBars").innerHTML =
+        bar("File storage (all buckets)", +u.storage_bytes, +L.free_storage_bytes, `Workshop: ${MBf(u.workshop_bytes)} in ${u.objects} files · uploads stop at the cap of ${MBf(L.max_total_bytes)}`) +
+        bar("Database", +u.db_bytes, +L.free_db_bytes, `${u.wallpapers} wallpapers (${u.pending} waiting for review) from ${u.uploaders} people`) +
+        bar("Bandwidth this month (estimate)", +u.month_bytes, +L.free_egress_bytes, `${u.month_downloads} wallpaper downloads; browsing thumbnails isn't counted here`);
+      const worst = Math.max(+u.storage_bytes / +L.free_storage_bytes, +u.db_bytes / +L.free_db_bytes, +u.month_bytes / +L.free_egress_bytes);
+      say("usageMsg", worst >= 0.9 ? "Close to a Free plan limit: lower the limits below, clean up, or plan for Supabase Pro ($25/month). Nothing is upgraded automatically."
+        : worst >= 0.7 ? "Over 70% of a Free plan limit: keep an eye on it." : "Well inside the Free plan.");
+      const MB = 1048576, val = (id, v) => { const el = $(id); if (document.activeElement !== el) el.value = v; };
+      val("limUploads", L.max_uploads_per_user); val("limUserMb", Math.round(L.max_bytes_per_user / MB)); val("limImgMb", Math.round(L.max_image_bytes / MB));
+      val("limVidMb", Math.round(L.max_video_bytes / MB)); val("limPx", L.max_image_px); val("limTotalMb", Math.round(L.max_total_bytes / MB));
+      $("usageTop").innerHTML = (u.top || []).length ? "<p class='hint' style='margin-top:12px'>Who uses the most storage:</p>" + u.top.map((t) => `<div class="mine-row"><div class="mine-t"><b>${esc(t.name || t.owner)}</b><small>${t.files} files · ${MBf(t.bytes)}</small></div></div>`).join("") : "";
+      const orph = u.orphans || [], ob = orph.reduce((a, o) => a + (+o.bytes || 0), 0);
+      $("usageOrph").innerHTML = orph.length ? `${orph.length} file${orph.length === 1 ? "" : "s"} (${MBf(ob)}) from uploads that never finished. <button class="btn" type="button" id="orphGo">Delete them</button>` : "";
+      if (orph.length) $("orphGo").onclick = async (e) => { if (!confirm(`Delete ${orph.length} unused file(s)? Wallpapers people shared aren't touched.`)) return;
+        e.target.disabled = true; const x = await sb.storage.from(BUCKET).remove(orph.map((o) => o.path)); if (x.error) { e.target.disabled = false; return alert(x.error.message); } renderUsage(); };
+    }
+    $("limSave").onclick = async () => {
+      const MB = 1048576, n = (id) => Math.max(0, Math.round(+$(id).value || 0));
+      const v = { max_uploads_per_user: n("limUploads"), max_bytes_per_user: n("limUserMb") * MB, max_image_bytes: Math.min(50, Math.max(1, n("limImgMb"))) * MB,
+        max_video_bytes: Math.min(50, Math.max(1, n("limVidMb"))) * MB, max_image_px: Math.min(16384, Math.max(640, n("limPx"))), max_total_bytes: n("limTotalMb") * MB, updated_at: new Date().toISOString() };
+      const r = await sb.from("app_limits").update(v).eq("id", 1).select("id");
+      say("limMsg", r.error ? "Couldn't save: " + r.error.message : (r.data || []).length ? "Saved. New uploads use these limits now." : "Not saved (admins only)."); if (!r.error) { LIM = { ...LIM, ...v }; renderUsage(); }
+    };
+    // ---------- invites (admins): make, copy, turn off / on, free a device, delete ----------
+    const CODE_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    const newCode = () => { const r = crypto.getRandomValues(new Uint32Array(8)); let s = ""; for (let i = 0; i < 8; i++) s += CODE_ABC[r[i] % CODE_ABC.length]; return "PRIISM-" + s.slice(0, 4) + "-" + s.slice(4); };
+    // ---------- bug reports (admins): read, mark done, delete ----------
+    let bugFilter = "open";
+    document.querySelectorAll("#bugFilter [data-f]").forEach((b) => (b.onclick = () => { bugFilter = b.dataset.f; document.querySelectorAll("#bugFilter [data-f]").forEach((x) => x.classList.toggle("on", x === b)); renderBugs(); }));
+    async function renderBugs() {
+      const box = $("bugs"); if (!profile || !profile.is_admin) { box.hidden = true; return; }
+      box.hidden = false; const list = $("bugList");
+      let q = sb.from("bug_reports").select("id,created_at,message,contact,info,done").order("created_at", { ascending: false }).range(0, 199);
+      if (bugFilter === "open") q = q.eq("done", false); else if (bugFilter === "done") q = q.eq("done", true);
+      const r = await q;
+      if (r.error) { list.innerHTML = /bug_reports|schema cache/i.test(r.error.message) ? "<p class='hint'>Bug reports aren't set up on the server yet: re-run supabase/schema.sql in Supabase (SQL Editor).</p>" : "<p class='hint'>Couldn't load reports: " + esc(r.error.message) + "</p>"; return; }
+      list.innerHTML = r.data.length ? "" : "<p class='hint'>" + (bugFilter === "open" ? "No open reports." : "Nothing here.") + "</p>";
+      for (const b of r.data) {
+        const i = b.info || {}, row = document.createElement("div"); row.className = "mine-row inv-row";
+        const when = new Date(b.created_at).toLocaleString(), meta = [i.v && "v" + i.v, i.app, i.host, i.screen].filter(Boolean).join(" · ");
+        row.innerHTML = `<div class="mine-t"><b style="white-space:pre-wrap;font-weight:600">${esc(b.message)}</b>
+            <small>${esc(when)}${b.contact ? " · " + esc(b.contact) : ""}${meta ? " · " + esc(meta) : ""}</small>
+            ${i.settings ? `<small style="opacity:.7">${esc(Object.entries(i.settings).map(([k, v]) => k + ": " + v).join(", ").slice(0, 600))}</small>` : ""}</div>
+          <button class="btn" data-a="done" type="button">${b.done ? "Reopen" : "Done"}</button><button class="btn" data-a="del" type="button">Delete</button>`;
+        row.querySelector('[data-a="done"]').onclick = async () => { const x = await sb.from("bug_reports").update({ done: !b.done }).eq("id", b.id); if (x.error) return alert(x.error.message); renderBugs(); };
+        row.querySelector('[data-a="del"]').onclick = async () => { if (!confirm("Delete this report?")) return; const x = await sb.from("bug_reports").delete().eq("id", b.id); if (x.error) return alert(x.error.message); renderBugs(); };
+        list.appendChild(row);
+      }
+    }
+    async function renderInvites() {
+      const box = $("invites"); if (!profile || !profile.is_admin) { box.hidden = true; return; }
+      box.hidden = false; const list = $("invList");
+      const [iv, dv, ac] = await Promise.all([sb.from("invites").select("code,note,max_devices,revoked,created_at,expires_at,requires_account,claimed_by").order("created_at", { ascending: false }).range(0, 199),
+        sb.from("invite_devices").select("code,device,app,first_seen,last_seen").order("last_seen", { ascending: false }).range(0, 999), sb.rpc("admin_accounts")]);
+      const accts = Object.fromEntries(((ac && ac.data) || []).map((a) => [a.code, a]));
+      sb.rpc("beta_spots").then((b) => { const d = b && b.data; if (!d) { $("betaSpotsRow").hidden = true; return; }   // (not set up on the server yet: hidden)
+        $("betaSpotsRow").hidden = false; $("betaSpots").textContent = `Beta spots: ${d.used} of ${d.max} used`; if (document.activeElement !== $("betaMax")) $("betaMax").value = d.max; });
+      if (iv.error) { list.innerHTML = /invites|schema cache/i.test(iv.error.message) ? "<p class='hint'>Invites aren't set up on the server yet: re-run supabase/schema.sql in Supabase (SQL Editor).</p>" : "<p class='hint'>Couldn't load invites: " + esc(iv.error.message) + "</p>"; return; }
+      const devs = dv.data || [], ago = (t) => { const d = (Date.now() - new Date(t)) / 864e5; return d < 1 ? "today" : Math.round(d) + "d ago"; };
+      list.innerHTML = iv.data.length ? "" : "<p class='hint'>No codes yet. Make one above.</p>";
+      for (const v of iv.data) {
+        const mine = devs.filter((d) => d.code === v.code), row = document.createElement("div"); row.className = "mine-row inv-row";
+        const ended = v.expires_at && new Date(v.expires_at) < new Date(), a = accts[v.code], day = (t) => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+        const used = v.requires_account ? (a ? `${esc(a.email || "?")} · ${a.devices} linked device${a.devices === 1 ? "" : "s"}${a.last_seen ? " · seen " + ago(a.last_seen) : ""}${a.next_move ? " · can move " + day(a.next_move) : ""}` : "not claimed yet")
+          : `${mine.length}/${v.max_devices} device${v.max_devices === 1 ? "" : "s"}${mine.length ? " · last used " + ago(mine[0].last_seen) : ""}`;
+        row.innerHTML = `<div class="mine-t"><b class="inv-code">${esc(v.code)}</b> ${v.revoked ? '<span class="st rej">Off</span>' : ended ? '<span class="st rej">Ended</span>' : !v.requires_account && mine.length >= v.max_devices ? '<span class="st rev">Full</span>' : '<span class="st live">Active</span>'}${v.requires_account ? ' <span class="st">Beta</span>' : ""}
+            <small>${esc(v.note || "no note")} · ${used}${v.expires_at ? " · " + (ended ? "ended " : "ends ") + day(v.expires_at) : ""}</small>
+            <small>${mine.map((d) => `${esc(d.app || "?")} (${ago(d.last_seen)}) <a href="#" data-free="${esc(d.device)}">free</a>`).join(" · ")}</small></div>
+          <button class="btn" data-a="copy" type="button">Copy</button>${v.expires_at ? `<button class="btn" data-a="ext" type="button">+7 days</button><label class="inv-dev">Ends <input class="field" type="date" data-a="end" value="${new Date(v.expires_at).toLocaleDateString("sv")}"></label>` : ""}${a ? '<button class="btn" data-a="reset" type="button">Reset devices</button>' : ""}<button class="btn" data-a="toggle" type="button">${v.revoked ? "Turn on" : "Turn off"}</button><button class="btn" data-a="del" type="button">Delete</button>`;
+        const ext = row.querySelector('[data-a="ext"]'), rst = row.querySelector('[data-a="reset"]');
+        if (ext) ext.onclick = async () => { const from = Math.max(Date.now(), +new Date(v.expires_at)); const r = await sb.from("invites").update({ expires_at: new Date(from + 7 * 864e5).toISOString() }).eq("code", v.code); if (r.error) return alert(r.error.message); renderInvites(); };
+        const end = row.querySelector('[data-a="end"]');
+        if (end) end.onchange = async () => { if (!end.value) return; const [y, m, d] = end.value.split("-").map(Number), at = new Date(y, m - 1, d, 23, 59, 59);   // the end of that day, your time
+          const r = await sb.from("invites").update({ expires_at: at.toISOString() }).eq("code", v.code); if (r.error) return alert(r.error.message); renderInvites(); };
+        if (rst) rst.onclick = async () => { if (!confirm(`Unlink every device on ${a.email || "this account"}? They can link a new one straight away.`)) return; const r = await sb.rpc("admin_reset_account", { p_user: a.user_id }); if (r.error) return alert(r.error.message); renderInvites(); };
+        row.querySelector('[data-a="copy"]').onclick = async (e) => { try { await navigator.clipboard.writeText(v.code); e.target.textContent = "Copied"; } catch { prompt("Copy the code:", v.code); } };
+        row.querySelector('[data-a="toggle"]').onclick = async () => { const r = await sb.from("invites").update({ revoked: !v.revoked }).eq("code", v.code); if (r.error) return alert(r.error.message); renderInvites(); };
+        row.querySelector('[data-a="del"]').onclick = async () => { if (!confirm(`Delete ${v.code}? Devices using it lock within a day.`)) return; const r = await sb.from("invites").delete().eq("code", v.code); if (r.error) return alert(r.error.message); renderInvites(); };
+        row.querySelectorAll("[data-free]").forEach((a) => (a.onclick = async (e) => { e.preventDefault(); if (!confirm("Free this device's slot? It locks within a day unless the code has room.")) return;
+          const r = await sb.from("invite_devices").delete().eq("code", v.code).eq("device", a.dataset.free); if (r.error) return alert(r.error.message); renderInvites(); }));
+        list.appendChild(row);
+      }
+    }
+    $("betaMaxSave").onclick = async () => {
+      const n = Math.max(0, Math.min(1000, Math.round(+$("betaMax").value || 0)));
+      const r = await sb.from("app_limits").update({ max_beta_testers: n }).eq("id", 1).select("id");
+      say("betaSpotsMsg", r.error ? "Couldn't save: " + r.error.message : (r.data || []).length ? "Saved." : "Not saved (admins only)."); renderInvites();
+    };
+    // what to make: one code for one person, several personal codes at once, or ONE code a whole group shares
+    // (a Discord, say: you set how many devices it lets in, and can turn it off any time)
+    let invKind = "one";
+    const KIND = { one: { dev: 1, btn: "Make a code", hint: "One code for one person, on up to this many of their devices." },
+      many: { dev: 2, btn: "Make the codes", hint: "A list of personal codes, one per person. Copy them all and hand them out." },
+      group: { dev: 100, btn: "Make a group code", hint: "One code you can post for a whole group. It lets in up to this many devices; turn it off any time." } };
+    document.querySelectorAll("#invKind [data-k]").forEach((b) => (b.onclick = () => {
+      invKind = b.dataset.k; document.querySelectorAll("#invKind [data-k]").forEach((x) => x.classList.toggle("on", x === b));
+      $("invCountL").hidden = invKind !== "many"; $("invMax").value = KIND[invKind].dev; $("invBeta").checked = invKind !== "group"; $("invMake").textContent = KIND[invKind].btn; $("invKindHint").textContent = KIND[invKind].hint;
+      $("invBatch").hidden = true;
+    }));
+    $("invBatchCopy").onclick = async (e) => { try { await navigator.clipboard.writeText($("invBatchText").value); e.target.textContent = "Copied"; } catch { $("invBatchText").select(); } };
+    $("labelOld").onclick = async () => {
+      const b = $("labelOld"); b.disabled = true; say("invMsg", "Looking for wallpapers without labels…");
+      const { data, error } = await sb.from("wallpapers").select("id,kind,file_path,width").is("width", null).range(0, 199);
+      if (error) { b.disabled = false; return say("invMsg", /column|width/i.test(error.message) ? "Re-run supabase/schema.sql first (it adds the label columns)." : "Couldn't load: " + error.message); }
+      let done = 0, failed = 0;
+      for (const w of data) { say("invMsg", `Measuring ${done + failed + 1} of ${data.length}…`);
+        try { const q = await PriismWallInfo.measure(url(w.file_path), w.kind); if (!q.w) throw 0; const r = await sb.rpc("label_wallpaper", { wallpaper: w.id, w: q.w, h: q.h, is_oled: !!q.oled }); if (r.error) throw r.error; done++; } catch { failed++; } }
+      b.disabled = false; say("invMsg", data.length ? `Labelled ${done} wallpaper${done === 1 ? "" : "s"}${failed ? `, ${failed} couldn't be read` : ""}.` : "Every wallpaper already has its labels."); load(true);
+    };
+    $("invMake").onclick = async () => {
+      const max = Math.max(1, Math.min(10000, Math.round(+$("invMax").value || 2))), note = $("invNote").value.trim() || null;
+      const n = invKind === "many" ? Math.max(2, Math.min(100, Math.round(+$("invCount").value || 10))) : 1;
+      const codes = []; while (codes.length < n) { const c = newCode(); if (!codes.includes(c)) codes.push(c); }
+      $("invMake").disabled = true;
+      const days = Math.max(0, Math.min(365, Math.round(+$("invDays").value || 0))), beta = $("invBeta").checked;
+      const extra = { ...(beta ? { requires_account: true } : {}), ...(days ? { expires_at: new Date(Date.now() + days * 864e5).toISOString() } : {}) };
+      const r = await sb.from("invites").insert(codes.map((code, i) => ({ code, note: note ? (n > 1 ? `${note} #${i + 1}` : note) : (invKind === "group" ? "group" : null), max_devices: max, ...extra })));
+      $("invMake").disabled = false;
+      if (r.error) return say("invMsg", "Couldn't make " + (n > 1 ? "the codes" : "a code") + ": " + (/expires_at|requires_account/i.test(r.error.message) ? "re-run supabase/schema.sql first (it adds beta codes)." : /check constraint/i.test(r.error.message) ? "devices must be 1 to 10000 (re-run supabase/schema.sql if it stops at 50)." : r.error.message));
+      if (n > 1) { $("invBatchText").value = codes.join("\n"); $("invBatch").hidden = false; $("invBatchCopy").textContent = "Copy all"; say("invMsg", `Made ${n} codes. Copy them all below.`); }
+      else say("invMsg", invKind === "group" ? `Made ${codes[0]} for up to ${max} devices. Post it for your group.` : `Made ${codes[0]}. Copy it and send it to them.`);
+      $("invNote").value = ""; renderInvites();
+    };
+
+    // ---------- admin review (wallpapers + looks) ----------
+    async function renderReview() {
+      const box = $("review"); if (!profile || !profile.is_admin) { box.hidden = true; return; }
+      box.hidden = false; const list = $("reviewList"); list.innerHTML = "Loading…";
+      const [w, l] = await Promise.all([
+        sb.from("wallpapers").select("id,title,kind,file_path,thumb_path,reports").eq("status", "pending").order("created_at").range(0, 49),
+        sb.from("looks").select("id,title,author,skin,data,reports").eq("status", "pending").order("created_at").range(0, 49)]);
+      const items = [...(w.data || []).map((x) => ({ ...x, t: "wallpaper" })), ...(l.data || []).map((x) => ({ ...x, t: "look" }))];
+      list.innerHTML = items.length ? "" : "<p class='hint'>Nothing waiting. Nice.</p>";
+      for (const it of items) {
+        const row = document.createElement("div"); row.className = "rev";
+        const media = it.t === "wallpaper" ? `<img src="${esc(url(it.thumb_path) || url(it.file_path))}" alt="">` : `<span class="lk">LOOK</span>`;
+        row.innerHTML = `${media}<div><b>${esc(it.title)}</b><small>${it.t === "look" ? "look by " + esc(it.author || "?") + " · " + esc(it.skin) : it.kind}${it.reports ? " · " + it.reports + " report(s)" : ""}</small></div>
+          <button class="btn primary" data-a="approved">Approve</button><button class="btn" data-a="rejected">Reject</button>`;
+        row.querySelectorAll("button").forEach((b) => (b.onclick = async () => {
+          const reason = b.dataset.a === "rejected" ? (prompt("Reason (the sharer sees this):", "Doesn't meet the rules") || "") : null;
+          const fn = it.t === "look" ? "moderate_look" : "moderate_wallpaper", arg = it.t === "look" ? { look: it.id } : { wallpaper: it.id };
+          const r = await sb.rpc(fn, { ...arg, new_status: b.dataset.a, reason }); if (r.error) return alert(r.error.message);
+          row.remove(); load(true); loadLooks();
+        }));
+        list.appendChild(row);
+      }
+    }
+
+    // ---------- beta access (signed in) ----------
+    const BETA_SAY = { ok: "Added. Now link your copy of Priism below.", invalid: "That code isn't right. Check it and try again.", revoked: "That code has been turned off.",
+      expired: "That code has ended.", taken: "That code is already on someone else's account.",
+      closed: "All beta spots are taken right now. The Priism team will open more.", limited: "Too many wrong tries. Wait about 10 minutes, then try again." };
+    async function renderBeta() {
+      const box = $("account"); box.hidden = !user; if (!user) return;
+      const r = await sb.rpc("my_access");
+      if (r.error) { $("betaStatus").innerHTML = /my_access|function/i.test(r.error.message) ? "" : "<p class='hint'>Couldn't load your access: " + esc(r.error.message) + "</p>"; $("betaLinkRow").hidden = true; return; }
+      if (!r.data) { $("betaStatus").innerHTML = ""; $("betaLinkRow").hidden = true; return; }   // (not set up on the server yet)
+      const a = r.data, day = (t) => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+      const line = a.status === "ok" ? (a.until ? `Active until ${day(a.until)}` : "Active") : a.status === "expired" ? `Ended${a.until ? " on " + day(a.until) : ""}. Thanks for testing!` : a.status === "revoked" ? "Turned off" : "No beta code on this account yet";
+      const devs = (a.devices || []).map((d) => `<small>${esc(d.app || "Priism")} ··${esc(d.device)} · linked ${day(d.linked_at)} · seen ${day(d.last_seen)}${d.active ? "" : " · unlinked"}</small>`).join("");
+      $("betaStatus").innerHTML = `<div class="mine-row"><div class="mine-t"><b>${esc(line)}</b>${devs || (a.status === "ok" ? "<small>No device linked yet.</small>" : "")}${a.next_move ? `<small>You can move to another device from ${day(a.next_move)}.</small>` : ""}</div></div>`;
+      $("betaLinkRow").hidden = a.status !== "ok";
+    }
+    $("betaClaim").onclick = async () => {
+      const c = $("betaCode").value.trim(); if (!c) return say("betaMsg", "Enter your beta code.");
+      $("betaClaim").disabled = true; const r = await sb.rpc("claim_invite", { p_code: c }); $("betaClaim").disabled = false;
+      say("betaMsg", r.error ? "Couldn't add it: " + r.error.message : BETA_SAY[r.data] || r.data); if (r.data === "ok") $("betaCode").value = ""; renderBeta();
+    };
+    let linkTimer = 0;
+    $("betaLink").onclick = async () => {
+      const r = await sb.rpc("create_link_code"); clearInterval(linkTimer);
+      if (r.error) { $("betaLinkCode").textContent = ""; return say("betaLinkMsg", r.error.message.replace(/^access: /, "")); }
+      $("betaLinkCode").textContent = r.data; const end = Date.now() + 10 * 60e3;
+      const tick = () => { const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+        say("betaLinkMsg", left ? `Type this in the Priism panel (the box that asks for a code) within ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}. It works once. Linking a new device moves your beta off the old one.` : "That code has run out. Get a new one.");
+        if (!left) { clearInterval(linkTimer); $("betaLinkCode").textContent = ""; } };
+      tick(); linkTimer = setInterval(tick, 1000);
+    };
+
+    // ---------- account ----------
+    let user = null, profile = null;
+    async function refresh() {
+      const { data } = await sb.auth.getSession();
+      user = data.session ? data.session.user : null;
+      profile = null;
+      if (user) { const r = await sb.from("profiles").select("display_name,is_admin").eq("id", user.id).maybeSingle(); profile = r.data || {}; }
+      renderAccount();
+      try { checkOwnLook(); } catch {}
+    }
+    function renderAccount() {
+      $("auth").hidden = !!user; $("uploader").hidden = !user;
+      $("whoami").innerHTML = user ? `${esc(user.email || "")}${profile && profile.is_admin ? ' <span class="adm">ADMIN</span>' : ""} · <a id="signout" href="#">Sign out</a>` : "";
+      $("myShares").hidden = !user;
+      if (user) { $("signout").onclick = async (e) => { e.preventDefault(); await sb.auth.signOut(); await refresh(); say("shareMsg", ""); }; renderMine(); }
+      say("ownerNote", user && profile && profile.is_admin ? "You're the owner: what you share goes live straight away." : user ? "Shares are checked before everyone can see them (usually within a day). You'll see yours under Your shares." : "");
+      renderReview(); renderInvites(); renderBugs(); renderBeta(); renderUsage();
+    }
+    sb.auth.onAuthStateChange(() => refresh());
+    refresh().then(() => { if (location.hash === "#mine" && user) $("myShares").scrollIntoView(); if (location.hash === "#account") (user ? $("account") : $("submit")).scrollIntoView(); });
+
+    const creds = () => ({ email: $("email").value.trim(), password: $("pass").value });
+    $("signin").onclick = async () => { const c = creds(); if (!c.email || !c.password) return say("authMsg", "Enter your email and password.");
+      say("authMsg", "Signing in…"); const { error } = await sb.auth.signInWithPassword(c); say("authMsg", error ? error.message : ""); if (!error) await refresh(); };
+    $("signup").onclick = async () => { const c = creds(); if (!c.email || c.password.length < 8) return say("authMsg", "Use your email and a password of at least 8 characters.");
+      say("authMsg", "Creating your account…"); const { data, error } = await sb.auth.signUp({ email: c.email, password: c.password, options: { emailRedirectTo: location.origin + location.pathname } });
+      if (error) return say("authMsg", error.message); say("authMsg", data.session ? "" : "Check your email to confirm your account, then come back here."); if (data.session) await refresh(); };
+    $("google").onclick = async () => { const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }); if (error) say("authMsg", error.message); };
+    $("forgot").onclick = async () => { const email = $("email").value.trim(); if (!email) return say("authMsg", "Enter your email first.");
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname.replace(/[^/]*$/, "") + "reset.html" }); say("authMsg", error ? error.message : "Check your email for a link to set a new password."); };
+
+    // ---------- upload ----------
+    let chosen = null, thumbBlob = null;
+    $("file").onchange = (e) => pick(e.target.files[0]);
+    $("drop").addEventListener("dragover", (e) => { e.preventDefault(); $("drop").classList.add("over"); });
+    $("drop").addEventListener("dragleave", () => $("drop").classList.remove("over"));
+    $("drop").addEventListener("drop", (e) => { e.preventDefault(); $("drop").classList.remove("over"); if (e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]); });
+    async function pick(f) {
+      say("shareMsg", "");
+      if (!f) return;
+      const kind = f.type.startsWith("video") ? "video" : "image";
+      if (!/^(image\/(png|jpeg|webp|gif|avif)|video\/(mp4|webm))$/.test(f.type)) return say("shareMsg", "Allowed: PNG, JPG, WebP, GIF, AVIF, MP4, WebM.");
+      // the original as you made it, unless it's over the limits (then a high-quality 4K WebP); see media-prep.js
+      chosen = null; say("shareMsg", "Getting it ready\u2026");
+      let prep; try { prep = await PriismMediaPrep.prepare(f, kind, LIM); } catch (err) { update(); return say("shareMsg", err.message); }
+      say("shareMsg", prep.note || "");
+      chosen = { file: prep.file, kind };
+      $("dropTitle").textContent = f.name;
+      if (!$("title").value) $("title").value = f.name.replace(/\.[^.]+$/, "").slice(0, 60);
+      const src = URL.createObjectURL(prep.file);
+      $("preview").hidden = false;
+      $("preview").innerHTML = kind === "video" ? `<video src="${src}" autoplay loop muted playsinline></video>` : `<img src="${src}" alt="">`;
+      thumbBlob = await PriismMediaPrep.thumb(prep.file, kind).catch(() => null);
+      update();
+    }
+    // one wallpaper into the Workshop (file + thumbnail + quality/OLED labels): { id, status }
+    async function uploadWallpaper(file, kind, title, thumb) {
+      const ext = (file.type.split("/")[1] || "png").replace("jpeg", "jpg");
+      const base = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+      const path = `${user.id}/${base}.${ext}`;
+      // files are never changed after upload (a new name each time), so browsers and the CDN may keep them for a year:
+      // browsing the Workshop again costs no bandwidth
+      const CACHE = "31536000";
+      const r = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type, cacheControl: CACHE });
+      if (r.error) throw r.error;
+      let thumbPath = null;
+      if (thumb && thumb.blob) { thumbPath = `${user.id}/${base}.thumb.${thumb.ext}`; const tr = await sb.storage.from(BUCKET).upload(thumbPath, thumb.blob, { contentType: thumb.type, cacheControl: CACHE }); if (tr.error) thumbPath = null; }
+      let lab = null; try { lab = await window.PriismWallInfo.measure(file, kind); } catch {}
+      const row = { title, kind, file_path: path, thumb_path: thumbPath, size_bytes: file.size };
+      let ins = await sb.from("wallpapers").insert(lab && lab.w ? { ...row, width: lab.w, height: lab.h, oled: !!lab.oled } : row).select("id,status").single();
+      if (ins.error && lab && /column|width|oled/i.test(ins.error.message || "")) ins = await sb.from("wallpapers").insert(row).select("id,status").single();
+      // not saved (a limit, or the connection): remove the files again, so nothing is left behind using up storage
+      if (ins.error) { await sb.storage.from(BUCKET).remove([path, thumbPath].filter(Boolean)).catch(() => {}); throw ins.error; }
+      return ins.data;
+    }
+    $("rights").onchange = update; $("title").oninput = update;
+    function update() { $("share").disabled = !(chosen && $("rights").checked && $("title").value.trim()); }
+    $("share").onclick = async () => {
+      if (!chosen || !user) return;
+      $("share").disabled = true; say("shareMsg", "Uploading…");
+      try {
+        const ins = { data: await uploadWallpaper(chosen.file, chosen.kind, $("title").value.trim(), thumbBlob) };
+        say("shareMsg", ins.data.status === "approved" ? "Shared! It's live in the Workshop now." : "Shared! It's in review: you'll see it under Your shares, and everyone sees it once it's approved.");
+        await renderMine();
+        chosen = null; thumbBlob = null; $("file").value = ""; $("title").value = ""; $("rights").checked = false;
+        $("preview").hidden = true; $("preview").innerHTML = ""; $("dropTitle").textContent = "Choose an image or video"; update();
+        if (ins.data.status === "approved") { sort = "new"; load(true); }
+      } catch (e) {
+        const m = String((e && e.message) || e);
+        // the most common setup gap: supabase/schema.sql hasn't been run (or not all of it), so there's no file storage yet
+        say("shareMsg", /bucket not found|relation .* does not exist|schema cache/i.test(m)
+          ? "Uploads aren't set up on the server yet (the site owner needs to run supabase/schema.sql in Supabase). Nothing was shared."
+          : "Couldn't share: " + quotaMsg(e));
+        $("share").disabled = false;
+      }
+    };
+    async function renderMine() {
+      if (!user) return;
+      const box = $("mineList");
+      const [w, l] = await Promise.all([
+        sb.from("wallpapers").select("id,title,kind,status,reject_reason,file_path,thumb_path,likes,uses,created_at").eq("owner", user.id).order("created_at", { ascending: false }).range(0, 49),
+        sb.from("looks").select("id,title,skin,data,status,reject_reason,uses,created_at").eq("owner", user.id).order("created_at", { ascending: false }).range(0, 49)]);
+      const items = [...(w.data || []).map((x) => ({ ...x, t: "wallpaper" })), ...(l.data || []).map((x) => ({ ...x, t: "look" }))]
+        .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+      box.innerHTML = items.length ? "" : "<p class='hint'>Nothing yet. Share a wallpaper above, or publish a look from Priism (Saved › Publish).</p>";
+      sb.rpc("my_workshop_usage").then((r) => { const u = r && r.data; if (!u) return;
+        say("mySharesHint", u.unlimited ? "Everything you've shared, and whether it's live yet. As the owner you have no upload limits."
+          : `Everything you've shared, and whether it's live yet. You've shared ${u.uploads} of ${u.max_uploads} wallpapers, using ${MBf(u.bytes)} of ${MBf(u.max_bytes)}. Delete anything any time to make room.`); }, () => {});
+      const badge = (x) => x.status === "approved" ? `<span class="st live">Live</span>` : x.status === "pending" ? `<span class="st rev">In review</span>`
+        : `<span class="st rej">Not approved</span>`;
+      for (const x of items) {
+        const row = document.createElement("div"); row.className = "mine-row";
+        const d = x.data || {}, up = /^#[0-9a-f]{6}$/i.test(d.candleUp || "") ? d.candleUp : "#26a69a", dn = /^#[0-9a-f]{6}$/i.test(d.candleDown || "") ? d.candleDown : "#ef5350";
+        const media = x.t === "wallpaper" ? `<img src="${esc(url(x.thumb_path) || url(x.file_path))}" alt="">`
+          : `<span class="lookmini"><i style="background:${up}"></i><i style="background:${dn}"></i><i style="background:${up}"></i></span>`;
+        const sub = x.t === "wallpaper" ? `${x.kind} · ${x.likes} like${x.likes === 1 ? "" : "s"} · ${x.uses} use${x.uses === 1 ? "" : "s"}` : `look · ${esc(x.skin)} · ${x.uses} using it`;
+        row.innerHTML = `${media}<div class="mine-t"><b>${esc(x.title)}</b> ${badge(x)}<small>${sub}${x.status === "rejected" && x.reject_reason ? " · " + esc(x.reject_reason) : ""}</small></div>
+          <button class="btn" type="button">Delete</button>`;
+        row.querySelector("button").onclick = async (e) => {
+          if (!confirm(`Delete “${x.title}” from the Workshop? This can't be undone.`)) return;
+          e.target.disabled = true;
+          const r = await sb.from(x.t === "look" ? "looks" : "wallpapers").delete().eq("id", x.id);
+          if (r.error) { e.target.disabled = false; return alert("Couldn't delete: " + r.error.message); }
+          if (x.t === "wallpaper") await sb.storage.from(BUCKET).remove([x.file_path, x.thumb_path].filter(Boolean)).catch(() => {});
+          row.remove(); load(true); loadLooks();
+          if (!box.children.length) renderMine();
+        };
+        box.appendChild(row);
+      }
+    }
+  })();
+  </script>
+</body>
+</html>
