@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Priism Skins: live wallpapers & chart styling for TradingView</title>
+  <meta name="description" content="Live wallpapers, 16 candle looks, chart styling, a streamer mode, auto trade clips and more for TradingView. In Chrome, on the desktop and on Android.">
+  <link rel="icon" href="img/icon-32.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css">
+</head>
+<body class="home">
+  <main>
+    <!-- ===== hero + live playground ===== -->
+    <section class="h-hero">
+      <div class="wrap">
+        <p class="h-kicker reveal">For TradingView · Chrome · Desktop · Android</p>
+        <h1 class="reveal">Your charts, in full <span class="grad">spectrum</span>.</h1>
+        <p class="h-lead reveal">Live wallpapers, 16 candle looks and every line on the chart styled your way, plus streamer mode and trade clips. Purely visual: your orders and account are never touched.</p>
+        <div class="h-cta reveal">
+          <a class="btn primary big" id="ctaMain" href="#download">Get Priism Skins, free</a>
+          <a class="btn big" href="#play">Try it below</a>
+        </div>
+      </div>
+      <div class="wrap" id="play">
+        <div class="h-stage reveal">
+          <canvas id="pgBg"></canvas><div class="h-dim"></div><canvas id="pgChart"></canvas>
+          <div class="h-scale"></div>
+          <div class="h-pnl" id="pgPnl">P&amp;L +$1,240.00</div>
+          <div class="h-timer"><i></i><b>CME futures</b><span id="pgTimer">Globex open · NY session opens in 2h 14m</span></div>
+          <div class="h-wm">Priism Skins</div>
+        </div>
+        <div class="h-controls reveal">
+          <div class="h-row"><span>Wallpaper</span><div class="chips" id="pgSkins"></div></div>
+          <div class="h-row"><span>Candles</span><div class="chips" id="pgLooks"></div></div>
+          <div class="h-row"><span>Colours</span><div class="swatches" id="pgCols"></div>
+            <label class="h-toggle"><input type="checkbox" id="pgStream"> Streamer mode</label></div>
+        </div>
+        <p class="h-note">This runs the extension's own wallpaper and candle code, live in your browser. Your real charts get all of it, plus everything below.</p>
+      </div>
+    </section>
+
+    <!-- ===== numbers ===== -->
+    <section class="h-stats wrap reveal">
+      <div><b data-count="50">50</b><span>live wallpapers</span></div>
+      <div><b data-count="16">16</b><span>candle looks</span></div>
+      <div><b data-count="31">31</b><span>one-tap looks</span></div>
+      <div><b>0</b><span>data sent anywhere</span></div>
+    </section>
+
+    <!-- ===== tour: mirrors the panel's tabs ===== -->
+    <section class="h-tour" id="features"><div class="wrap">
+      <h2 class="reveal">Everything in one tidy panel</h2>
+      <p class="sub reveal">The same tabs you'll find in the extension. Pick one.</p>
+      <div class="tour reveal">
+        <div class="tour-tabs" id="tourTabs"></div>
+        <div class="tour-body">
+          <div class="tour-text" id="tourText"></div>
+          <div class="tour-img"><img id="tourImg" alt="" loading="lazy"></div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- ===== community ===== -->
+    <section class="h-band"><div class="wrap"><div class="h-band-in reveal">
+      <div><h2>Share your look in one link</h2>
+        <p>Every setup becomes a link with a live preview. Friends add it in one tap, and the best ones live in <a href="workshop.html">Community looks</a>.</p></div>
+      <a class="btn big" href="workshop.html">Browse the Workshop</a>
+    </div></div></section>
+
+    <!-- ===== download ===== -->
+    <section class="block" id="download"><div class="wrap">
+      <h2 class="reveal">Get it <small class="h-ver" id="dlVer"></small></h2>
+      <p class="sub reveal">Free. The desktop and Android apps include everything the extension does.</p>
+      <div class="dl reveal" id="dlCards">
+        <a class="card" data-os="chrome" href="#"><b>Chrome, Edge, Brave, Opera, Arc</b><small>Browser extension</small></a>
+        <a class="card" data-os="win" href="#"><b>Windows</b><small>Desktop app (.exe)</small></a>
+        <a class="card" data-os="mac" href="#"><b>macOS</b><small>Desktop app (Apple silicon)</small></a>
+        <a class="card" data-os="linux" href="#"><b>Linux</b><small>Desktop app (.AppImage)</small></a>
+        <a class="card" data-os="android" href="#"><b>Android</b><small>Phones &amp; tablets (beta)</small></a>
+      </div>
+      <p class="hint" style="margin-top:14px">Installing the Chrome zip by hand? <a href="guide.html">Here's how</a> (takes a minute).</p>
+    </div></section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="block faq" id="faq"><div class="wrap">
+      <h2>FAQ</h2>
+      <details><summary>Is it safe? Does it read my trades or account?</summary><p>It only changes how the chart looks. It never reads your orders or account and sends nothing from the page anywhere. Features like the P&amp;L readout, goal bar and trade clips read the P&amp;L text already drawn on your own chart, on your computer.</p></details>
+      <details><summary>Will it slow my computer down?</summary><p>No. Wallpapers lower their own detail if your computer starts to struggle (Auto quality), there's an Eco mode, and the extension pauses when the tab is hidden. Trade clips only record while you're in a trade.</p></details>
+      <details><summary>Can I hide my money on stream?</summary><p>Yes. Streamer mode (Alt+Shift+P) turns the numbers in your TP / Stop / P&amp;L labels into dots and blurs TradingView's account and order panels, on screen and in recordings.</p></details>
+      <details><summary>Does it work on TopstepX, prop platforms or apps built on TradingView charts?</summary><p>On platforms that use TradingView's charts, open the chart, click the extension and choose "Turn on here". Apps built on TradingView's Lightweight Charts get wallpapers and candle styles too.</p></details>
+      <details><summary>Why does Chrome say it can "read and change your data" on tradingview.com?</summary><p>That's Chrome's standard wording for any extension that draws on a page. It's the only way to put a wallpaper behind the chart.</p></details>
+      <details><summary>Is it affiliated with TradingView?</summary><p>No. Priism Skins is an independent product and isn't affiliated with, endorsed or sponsored by TradingView, Inc.</p></details>
+    </div></section>
+  </main>
+  <script src="site-config.js"></script><script src="common.js"></script>
+  <script src="lib/skins.js"></script><script src="lib/candlelooks.js"></script><script src="home.js"></script>
+</body>
+</html>
